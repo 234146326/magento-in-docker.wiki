@@ -107,6 +107,48 @@ bin/magento setup:install \
 
 ```
 
+## # Release production
+
+> Must guarantee you set port is already open in security group and SELinux and iptables has been set up correctly.
+
+
+### | **File permissions
+
+https://devdocs.magento.com/guides/v2.3/config-guide/prod/prod_file-sys-perms.html
+
+#### - *When the server fails to run successfully, execute the command to set the necessary permissions for files and folders.
+
+a) , Make code files and directories writable
+
+```bash
+
+chmod -R u+w .
+
+```
+
+b) , Set permissions and setgid
+To set setgid and permissions for developer mode:
+
+```bash
+
+find var generated pub/static pub/media app/etc -type f -exec chmod g+w {} + && find var generated pub/static pub/media app/etc -type d -exec chmod g+ws {} +
+
+```
+
+c) , Make code files and directories read-only
+
+```bash
+
+bin/magento deploy:mode:set production
+
+```
+
+```bash
+
+find app/code lib pub/static app/etc generated/code generated/metadata var/view_preprocessed \( -type d -or -type f \) -exec chmod g-w {} + && chmod o-rwx app/etc/env.php
+
+
+```
 
 ## #More about
 
